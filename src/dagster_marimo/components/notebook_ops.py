@@ -62,7 +62,9 @@ def marimo_notebook_op(
     def _notebook_op(config: MarimoNotebookOpConfig) -> Any:
         """Execute marimo notebook as Dagster op."""
         # Use config values if provided, otherwise use function defaults
-        config_notebook_path = config.notebook_path if config.notebook_path is not None else _default_notebook_path
+        config_notebook_path = (
+            config.notebook_path if config.notebook_path is not None else _default_notebook_path
+        )
         config_return_all = config.return_all_outputs
 
         result = execute_notebook(

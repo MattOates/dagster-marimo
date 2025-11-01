@@ -61,6 +61,7 @@ def _extract_cells(content: str, notebook_path: str) -> list[MarimoCell]:
     # Try to import and use marimo's parser if available
     try:
         import importlib.util
+
         spec = importlib.util.find_spec("marimo")
         marimo_available = spec is not None
 
